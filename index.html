@@ -104,13 +104,13 @@ const ic=(k,z=24)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="no
 const navIc=(v,d,z=24)=>v?(ICONS[v]?ic(v,z):`<span class="em" style="font-size:${z-2}px">${v}</span>`):ic(d,z);
 const NAV=[['control','sliders','Control'],['promedio','chart','Promedio'],['envios','truck','Envíos y entregas'],['depositos','bank','Registro de depósitos'],['pedidos','box','Pedidos'],['metas','target','Metas'],['clientes','users','Clientes']];
 const COLS=['products','sales','orders','clients','shipments','deposits','config'];
-const DEF={icons:{},limit:300000,warn:250000,pct:90,prize:'Batería de carro',g:{bat:{t:0,c:0},moto:{t:0,c:0},acc:{t:0,c:0},goy:{t:0,c:0}}};
+const DEF={icons:{},limit:300000,warn:250000,pct:90,prize:'Batería de carro',g:{bat:{t:0,p:0},moto:{t:0,p:0},acc:{t:0,p:0},goy:{t:0,p:0}},hi:{u1:15,p1:12,u2:18,p2:15}};
 const pad=n=>String(n).padStart(2,'0'),ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-let S={},uid,view='control',MES=ds(new Date()).slice(0,7),SEL={},cBr='LTH',cMode='venta',OPEN='',pMode='prom',pDate=ds(new Date());
+let S={},uid,view='control',MES=ds(new Date()).slice(0,7),SEL={},cBr='LTH',cMode='venta',OPEN='',pMode='prom',pDate=ds(new Date()),oBr='';
 const L=n=>'L '+Number(n||0).toLocaleString('es-HN',{maximumFractionDigits:2});
 const col=n=>db.collection('users').doc(uid).collection(n);
 const list=n=>Object.values(S[n]||{});
-const cfg=()=>{const c=S.config?.main||{};return {...DEF,...c,g:{...DEF.g,...(c.g||{})},icons:{...(c.icons||{})}}};
+const cfg=()=>{const c=S.config?.main||{};return {...DEF,...c,g:{...DEF.g,...(c.g||{})},icons:{...(c.icons||{})},hi:{...DEF.hi,...(c.hi||{})}}};
 const hoy=()=>ds(new Date());
 const opt=(a,f)=>a.map(f).join('');
 
@@ -230,24 +230,26 @@ depositos(){const[y,mo]=MES.split('-').map(Number),dim=new Date(y,mo,0).getDate(
  return `<div class="card"><input type="month" value="${MES}" data-keep=1 onchange="MES=this.value;this.blur();render()"> <b style="margin-left:10px">Total del mes: ${L(gt)}</b><div class="mut" style="margin-top:6px;font-size:12px">Los días en color café son del mes vecino, para completar los 3 días.</div></div><div class="dg">${cards}</div>`},
 
 pedidos(){const o=list('orders'),t=o.reduce((a,x)=>a+x.qty*x.price,0);
- return `<div class="card"><h3>Agregar al pedido</h3><div class="row"><select id="op" data-keep=1>${prodOpts()}</select>
+ return `<div class="card"><h3>Agregar al pedido</h3><div class="row">
+ <select id="ob" data-keep=1 onchange="oBr=this.value;this.blur();render()"><option value="">-- marca --</option>${opt(BR,b=>`<option ${b==oBr?'selected':''}>${b}</option>`)}</select>
+ <select id="op" data-keep=1><option value="">-- modelo --</option>${opt(list('products').filter(p=>p.brand==oBr).sort((a,b)=>a.name.localeCompare(b.name)),p=>`<option value="${p.id}">${p.name}${p.code?' · '+p.code:''}</option>`)}</select>
  <input id="oq" type="number" placeholder="Cantidad" style="width:100px" data-keep=1><button class="b" onclick="addO()">Agregar</button></div></div>
- <div class="card"><h3>Nuevo modelo / producto</h3><div class="row"><input id="nn" placeholder="Nombre" data-keep=1><input id="nc" placeholder="Código" data-keep=1 style="width:120px">
- <select id="nb" data-keep=1>${opt(BR,b=>`<option>${b}</option>`)}</select><input id="np" type="number" placeholder="Precio L" style="width:100px" data-keep=1>
- <button class="b" onclick="newM()">Crear modelo</button></div></div>
  <div class="card sc"><h3>Pedido actual</h3><table><tr><th>Modelo</th><th>Marca</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr>
  ${opt(o,x=>`<tr><td>${x.name}</td><td>${x.brand}</td><td>${x.qty}</td><td>${L(x.price)}</td><td>${L(x.qty*x.price)}</td><td><button class="b x" onclick="col('orders').doc('${x.id}').delete()">✕</button></td></tr>`)}</table>
  <p><b>Total: ${L(t)}</b></p><button class="b" onclick="recibir()">Guardar</button></div>`},
 
-metas(){const c=cfg(),m=list('sales').filter(s=>s.month==hoy().slice(0,7)),n=f=>m.filter(f).reduce((a,s)=>a+s.qty,0);
- const G=[['bat','Baterías',n(s=>BAT.includes(s.brand))],['moto','Motobaterías',n(s=>s.brand=='MOTO BATERÍA')],['acc','Accesorios',n(s=>s.brand=='ACCESORIOS')],['goy','Goodyear',n(s=>s.brand=='GOODYEAR')]];
- let ts=0,tt=0,gan=0;
- const cards=G.map(([k,nm,v])=>{const t=c.g[k].t,p=t?v/t*100:0;ts+=v;tt+=t;const ok=t&&p>=c.pct;if(ok)gan+=v*c.g[k].c;
-  return `<div class="card gc"><div class="gl">${nm}</div><div class="gv">${v} <span class="mut" style="font-size:14px">/ ${t}</span></div><div class="pb"><i style="width:${Math.min(100,p)}%"></i></div><div class="gs">${p.toFixed(0)}%${ok?' · meta lograda':''}</div></div>`}).join('');
- const P=tt?Math.min(100,ts/tt*100):0;
+metas(){const c=cfg(),m=list('sales').filter(s=>s.month==hoy().slice(0,7));
+ const Ul=f=>m.filter(f).reduce((a,s)=>a+s.qty,0),Vl=f=>m.filter(f).reduce((a,s)=>a+s.qty*s.price,0);
+ const G=[['bat','Baterías',s=>BAT.includes(s.brand),0],['moto','Motobaterías',s=>s.brand=='MOTO BATERÍA',0],['acc','Accesorios',s=>s.brand=='ACCESORIOS',1],['goy','Goodyear',s=>s.brand=='GOODYEAR',1]];
+ let gan=0,sp=0,sn=0;
+ const cards=G.map(([k,nm,f,mon])=>{const v=mon?Vl(f):Ul(f),t=c.g[k].t||0,p=t?v/t*100:0,ok=t&&p>=c.pct,fm=x=>mon?L(x):x;
+  if(t){sp+=Math.min(100,p);sn++}if(ok)gan+=Vl(f)*(c.g[k].p||0)/100;
+  return `<div class="card gc"><div class="gl">${nm}</div><div class="gv">${fm(v)} <span class="mut" style="font-size:14px">/ ${fm(t)}</span></div><div class="pb"><i style="width:${Math.min(100,p)}%"></i></div><div class="gs">${p.toFixed(0)}%${ok?' · meta lograda':''}</div></div>`}).join('');
+ const h=c.hi,hu=Ul(s=>s.brand=='HI-TEC'),hp=hu>=h.u2?h.p2:hu>=h.u1?h.p1:0,hg=Vl(s=>s.brand=='HI-TEC')*hp/100,P=sn?sp/sn:0;
  return `<div class="mg"><div class="card"><h3>Ventas por marca (este mes)</h3>${BR.map(b=>`<div class="bl"><span>${b}</span><b>${m.filter(s=>s.brand==b).reduce((a,s)=>a+s.qty,0)}</b></div>`).join('')}</div>
  <div class="card bigb"><div class="ml">Metas · Lempiras</div><div class="barrel big"><div class="fill" style="height:${P}%"></div><b>${P.toFixed(0)}%</b></div>
- <div class="mn">${L(gan)}</div></div></div><div class="gg">${cards}</div>`},
+ <div class="mn">${L(gan+hg)}</div></div></div><div class="gg">${cards}</div>
+ <div class="card gc" style="max-width:340px;margin:14px auto 0;text-align:center"><div class="gl">Ganancia HI-TEC</div><div class="gv">${L(hg)}</div><div class="gs">${hu} baterías vendidas · ${hp}% por batería</div></div>`},
 
 clientes(){const y=new Date().getFullYear();
  return `<div class="card"><h3>Nuevo cliente</h3><div class="row"><input id="cn" placeholder="Nombre" data-keep=1><input id="cc" placeholder="Código" data-keep=1>
@@ -264,7 +266,6 @@ const setC=(id,f,v)=>col('clients').doc(id).set({[f]:+v||0},{merge:true});
 const addC=()=>{const n=$('#cn').value.trim();if(n)col('clients').add({name:n,code:$('#cc').value})};
 function addO(){const p=S.products?.[$('#op').value],q=+$('#oq').value;if(!p||q<=0)return;
  col('orders').add({pid:p.id,name:p.name,brand:p.brand,price:p.price,qty:q})}
-async function newM(){const name=$('#nn').value.trim();if(!name)return;await col('products').add({name,code:$('#nc').value.trim(),brand:$('#nb').value,qty:0,price:+$('#np').value||0});$('#nn').value='';$('#nc').value='';$('#np').value=''}
 async function recibir(){const o=list('orders');if(!o.length||!confirm('¿Ya recibiste este pedido? Se sumará a Control.'))return;
  const b=db.batch();o.forEach(x=>{b.update(col('products').doc(x.pid),{qty:FV.increment(x.qty)});b.delete(col('orders').doc(x.id))});
  await b.commit();go('control')}
@@ -280,15 +281,17 @@ function openCfg(){const c=cfg(),g=c.g;IC={...c.icons};ISEL='';const nm={bat:'Ba
  <label>Límite de inventario (L)</label><input id="c_l" type="number" value="${c.limit}">
  <label>Inicio de zona amarilla (L)</label><input id="c_w" type="number" value="${c.warn}">
  <label>% de la meta para ganar</label><input id="c_p" type="number" value="${c.pct}">
- <label>Premio</label><input id="c_z" value="${c.prize}">
- ${Object.keys(nm).map(k=>`<label><b>${nm[k]}</b>: meta (unidades) y ganancia por unidad (L)</label>
- <div class="row"><input id="t_${k}" type="number" value="${g[k].t}"><input id="g_${k}" type="number" value="${g[k].c}"></div>`).join('')}
+ ${Object.keys(nm).map(k=>`<label><b>${nm[k]}</b>: meta ${k=='acc'||k=='goy'?'en lempiras':'en unidades'} y % de ganancia al cumplirla</label>
+ <div class="row"><input id="t_${k}" type="number" value="${g[k].t}"><input id="g_${k}" type="number" placeholder="%" value="${g[k].p||0}"></div>`).join('')}
+ <h3 style="margin-top:16px">Ganancia HI-TEC</h3>
+ <label>Nivel 1: baterías vendidas y % por batería</label><div class="row"><input id="hi_u1" type="number" value="${c.hi.u1}"><input id="hi_p1" type="number" value="${c.hi.p1}"></div>
+ <label>Nivel 2: baterías vendidas y % por batería</label><div class="row"><input id="hi_u2" type="number" value="${c.hi.u2}"><input id="hi_p2" type="number" value="${c.hi.p2}"></div>
  <h3 style="margin-top:16px">Iconos del menú</h3>
  <div class="chips" style="flex-wrap:wrap">${NAV.map(n=>`<button class="chip" data-ik="${n[0]}" onclick="selIc('${n[0]}')"><i style="display:flex">${navIc(IC[n[0]],n[1],18)}</i>${n[2]}</button>`).join('')}</div><div id="emo"></div>
  <br><div class="row"><button class="b" onclick="saveCfg()">Guardar</button><button class="b off" onclick="$('#modal').style.display='none'">Cerrar</button></div>`;
  $('#modal').style.display='flex'}
-function saveCfg(){const g={};['bat','moto','acc','goy'].forEach(k=>g[k]={t:+$('#t_'+k).value||0,c:+$('#g_'+k).value||0});
- col('config').doc('main').set({limit:+$('#c_l').value,warn:+$('#c_w').value,pct:+$('#c_p').value,prize:$('#c_z').value,g,icons:Object.fromEntries(Object.entries(IC).filter(e=>e[1]))});
+function saveCfg(){const g={};['bat','moto','acc','goy'].forEach(k=>g[k]={t:+$('#t_'+k).value||0,p:+$('#g_'+k).value||0});
+ col('config').doc('main').set({limit:+$('#c_l').value,warn:+$('#c_w').value,pct:+$('#c_p').value,g,hi:{u1:+$('#hi_u1').value||0,p1:+$('#hi_p1').value||0,u2:+$('#hi_u2').value||0,p2:+$('#hi_p2').value||0},icons:Object.fromEntries(Object.entries(IC).filter(e=>e[1]))});
  $('#modal').style.display='none'}
 $('#gear').innerHTML=ic('gear');
 </script></body></html>
