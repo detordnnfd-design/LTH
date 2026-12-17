@@ -3,34 +3,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Control de Inventario</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--tx:#e2e8f0;--mut:#94a3b8;--ac:#38bdf8;--ln:#334155}
+:root{--bg:#f5f0e6;--card:#fffdf7;--tx:#2b2a27;--mut:#7a766b;--ac:#2f6fdf;--ln:#e3dccb;--bar:#ebe4d2}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx)}
-header{position:fixed;top:0;left:0;right:0;height:56px;background:#0b1220;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:0 12px;z-index:10}
+header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bar);display:flex;align-items:center;gap:12px;padding:0 12px;z-index:10}
 #logo{width:56px;display:flex;align-items:center;font-weight:800;color:var(--ac)}#logo img{max-height:40px;max-width:56px}
-#title{flex:1;font-size:18px;font-weight:700}
-nav{position:fixed;top:56px;left:0;bottom:0;width:56px;background:#0b1220;border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px}
-nav button{width:44px;height:44px;border:0;border-radius:10px;background:none;font-size:22px;cursor:pointer}
-nav button.on{background:var(--ac)}
+#title{flex:1;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+nav{position:fixed;top:56px;left:0;bottom:0;width:56px;background:var(--bar);display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px}
+nav button,.ib{width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--tx);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+nav button.on{background:var(--card);color:var(--ac)}
 main{margin:56px 0 0 56px;padding:14px}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:14px}
+.card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:14px}
 h3{margin:0 0 10px}table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:6px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--mut)}
-input,select,button.b{background:#0f172a;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:14px}
-td input{width:90px}button.b{background:var(--ac);color:#04121c;font-weight:700;cursor:pointer;border:0}
-button.x{background:#7f1d1d;color:#fff}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tot{font-size:28px;font-weight:800;padding:10px 14px;border-radius:10px;display:inline-block}
-.rojo{background:#dc2626}.naranja{background:#ea580c}.amarillo{background:#facc15;color:#000}.verde{background:#16a34a}
-tr.top td{background:#fde047;color:#000;font-weight:700}
+input,select{background:#fff;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:14px}
+td input{width:90px}button.b{background:var(--ac);color:#fff;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:8px 12px;font-size:14px}
+button.x{background:#e5484d}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tot{font-size:28px;font-weight:800;padding:10px 14px;border-radius:10px;display:inline-block;color:#fff}
+.rojo{background:#e5484d}.naranja{background:#f08a24}.amarillo{background:#f6c945;color:#2b2a27}.verde{background:#3fae6a}
+tr.top td{background:#f2ff3d;color:#000;font-weight:700}
 .sc{overflow-x:auto}
-.barrel{width:120px;height:180px;border:4px solid var(--ac);border-radius:14px 14px 30px 30px;position:relative;overflow:hidden;background:#0f172a}
-.fill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(#22c55e,#15803d);transition:height .8s}
-.barrel b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;text-shadow:0 0 6px #000}
-#modal,#login{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+.barrel{width:120px;height:180px;border:4px solid var(--ac);border-radius:14px 14px 30px 30px;position:relative;overflow:hidden;background:var(--bg)}
+.fill{position:absolute;bottom:0;left:0;right:0;background:#3fae6a;transition:height .8s}
+.barrel b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+#modal,#login{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
 #modal>div,#login>div{background:var(--card);border-radius:14px;padding:16px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
 label{display:block;margin:8px 0 2px;color:var(--mut);font-size:13px}.mut{color:var(--mut)}
+.ig{display:flex;flex-wrap:wrap;gap:6px}.ig button{width:40px;height:40px;border:1px solid var(--ln);background:#fff;border-radius:8px;color:var(--tx);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.ig button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 </style></head><body>
 <header><div id="logo"><img src="logo.png" alt="" onerror="this.replaceWith('LOGO')"></div><div id="title"></div>
-<button class="b" onclick="openCfg()" title="Ajustes" style="font-size:20px">⚙️</button></header>
+<button class="ib" id="gear" onclick="openCfg()" title="Ajustes"></button></header>
 <nav id="nav"></nav><main id="main"></main>
 <div id="modal"><div id="mbody"></div></div>
 <div id="login"><div><h3>Iniciar sesión</h3>
@@ -52,14 +54,35 @@ firebase.initializeApp({
 const db=firebase.firestore(),au=firebase.auth(),FV=firebase.firestore.FieldValue;
 const BR=['LTH','HI-TEC','AMERICA RACING','AGM','OPTIMA','MOTO BATERÍA','ACCESORIOS','GOODYEAR'];
 const BAT=BR.slice(0,5);
-const NAV=[['control','🎛️','Control'],['promedio','📊','Promedio'],['envios','🚚','Envíos y entregas'],['depositos','🏦','Registro de depósitos'],['pedidos','📦','Pedidos'],['metas','🎯','Metas'],['clientes','👥','Clientes']];
+const ICONS={
+sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+chart:'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+truck:'<rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+bank:'<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-7 10 7z"/>',
+box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+battery:'<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/>',
+cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+dollar:'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+gift:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+star:'<polygon points="12 2 15 9 22 9.3 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.3 9 9"/>',
+home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 12h6M9 16h6"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+bolt:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/>',
+wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const ic=(k,z=24)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||ICONS.star}</svg>`;
+const NAV=[['control','sliders','Control'],['promedio','chart','Promedio'],['envios','truck','Envíos y entregas'],['depositos','bank','Registro de depósitos'],['pedidos','box','Pedidos'],['metas','target','Metas'],['clientes','users','Clientes']];
 const COLS=['products','sales','orders','clients','shipments','deposits','config'];
-const DEF={limit:300000,warn:250000,pct:90,prize:'Batería de carro',g:{bat:{t:0,c:0},moto:{t:0,c:0},acc:{t:0,c:0},goy:{t:0,c:0}}};
+const DEF={icons:{},limit:300000,warn:250000,pct:90,prize:'Batería de carro',g:{bat:{t:0,c:0},moto:{t:0,c:0},acc:{t:0,c:0},goy:{t:0,c:0}}};
 let S={},uid,view='control',MES=new Date().toISOString().slice(0,7);
 const L=n=>'L '+Number(n||0).toLocaleString('es-HN',{maximumFractionDigits:2});
 const col=n=>db.collection('users').doc(uid).collection(n);
 const list=n=>Object.values(S[n]||{});
-const cfg=()=>{const c=S.config?.main||{};return {...DEF,...c,g:{...DEF.g,...(c.g||{})}}};
+const cfg=()=>{const c=S.config?.main||{};return {...DEF,...c,g:{...DEF.g,...(c.g||{})},icons:{...(c.icons||{})}}};
 const hoy=()=>new Date().toISOString().slice(0,10);
 const opt=(a,f)=>a.map(f).join('');
 
@@ -71,8 +94,9 @@ au.onAuthStateChanged(u=>{if(!u){$('#login').style.display='flex';return}
  COLS.forEach(n=>col(n).onSnapshot(s=>{S[n]={};s.forEach(d=>S[n][d.id]={id:d.id,...d.data()});render()}))});
 
 function render(){
- $('#nav').innerHTML=NAV.map(n=>`<button class="${n[0]==view?'on':''}" title="${n[2]}" onclick="go('${n[0]}')">${n[1]}</button>`).join('');
- const n=NAV.find(x=>x[0]==view);$('#title').textContent=n[1]+' '+n[2];
+ const I=cfg().icons,ik=x=>I[x[0]]||x[1];
+ $('#nav').innerHTML=NAV.map(n=>`<button class="${n[0]==view?'on':''}" title="${n[2]}" onclick="go('${n[0]}')">${ic(ik(n))}</button>`).join('');
+ const n=NAV.find(x=>x[0]==view);$('#title').innerHTML=ic(ik(n))+'<span>'+n[2]+'</span>';
  if(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)&&document.activeElement.dataset.keep)return;
  $('#main').innerHTML=V[view]()}
 const go=v=>{view=v;render()};
@@ -177,7 +201,9 @@ async function recibir(){const o=list('orders');if(!o.length||!confirm('¿Ya rec
  await b.commit();go('control')}
 
 // ---------- Ajustes ----------
-function openCfg(){const c=cfg(),g=c.g,nm={bat:'Baterías',moto:'Motobaterías',acc:'Accesorios',goy:'Goodyear'};
+let IC={};
+function pickIc(k,i){IC[k]=i;document.querySelectorAll(`[data-ik="${k}"]`).forEach(b=>b.classList.toggle('on',b.dataset.i==i))}
+function openCfg(){const c=cfg(),g=c.g;IC={};NAV.forEach(n=>IC[n[0]]=c.icons[n[0]]||n[1]);const nm={bat:'Baterías',moto:'Motobaterías',acc:'Accesorios',goy:'Goodyear'};
  $('#mbody').innerHTML=`<h3>⚙️ Ajustes</h3>
  <label>Límite de inventario (L)</label><input id="c_l" type="number" value="${c.limit}">
  <label>Inicio de zona amarilla (L)</label><input id="c_w" type="number" value="${c.warn}">
@@ -185,9 +211,12 @@ function openCfg(){const c=cfg(),g=c.g,nm={bat:'Baterías',moto:'Motobaterías',
  <label>Premio</label><input id="c_z" value="${c.prize}">
  ${Object.keys(nm).map(k=>`<label><b>${nm[k]}</b>: meta (unidades) y ganancia por unidad (L)</label>
  <div class="row"><input id="t_${k}" type="number" value="${g[k].t}"><input id="g_${k}" type="number" value="${g[k].c}"></div>`).join('')}
+ <h3 style="margin-top:16px">Iconos del menú</h3>
+ ${NAV.map(n=>`<label>${n[2]}</label><div class="ig">${Object.keys(ICONS).filter(k=>k!='gear').map(k=>`<button data-ik="${n[0]}" data-i="${k}" class="${(IC[n[0]])==k?'on':''}" onclick="pickIc('${n[0]}','${k}')">${ic(k,20)}</button>`).join('')}</div>`).join('')}
  <br><div class="row"><button class="b" onclick="saveCfg()">Guardar</button><button class="b x" onclick="$('#modal').style.display='none'">Cerrar</button><button class="b x" onclick="au.signOut()">Salir</button></div>`;
  $('#modal').style.display='flex'}
 function saveCfg(){const g={};['bat','moto','acc','goy'].forEach(k=>g[k]={t:+$('#t_'+k).value||0,c:+$('#g_'+k).value||0});
- col('config').doc('main').set({limit:+$('#c_l').value,warn:+$('#c_w').value,pct:+$('#c_p').value,prize:$('#c_z').value,g});
+ col('config').doc('main').set({limit:+$('#c_l').value,warn:+$('#c_w').value,pct:+$('#c_p').value,prize:$('#c_z').value,g,icons:IC});
  $('#modal').style.display='none'}
+$('#gear').innerHTML=ic('gear');
 </script></body></html>
