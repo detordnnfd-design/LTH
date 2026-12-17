@@ -8,7 +8,7 @@
 input,select,button{font-family:inherit}
 header{position:fixed;top:0;left:0;right:0;height:60px;background:var(--head);display:flex;align-items:center;gap:14px;padding:0 14px;z-index:10;border-bottom:1px solid var(--ln);color:var(--hi)}
 #logo{display:flex;align-items:center}#logo img{max-height:38px;max-width:140px;display:block}#burger{display:none}
-#title{flex:1;font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--ti)}
+#title{flex:1;font-size:var(--ts,20px);font-family:var(--tf,Inter),system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;color:var(--ti)}
 nav{position:fixed;top:60px;left:0;bottom:0;width:60px;background:var(--bar);display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:6px}
 nav button,.ib{width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--ni);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 header .ib{color:var(--hi)}nav button.on{background:var(--ac);color:#fff}
@@ -45,11 +45,13 @@ label{display:block;margin:8px 0 2px;color:var(--mut);font-size:13px}.mut{color:
 .gc .gl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.gc .gv{font:600 20px Poppins,sans-serif;margin:6px 0;color:var(--ti)}.gc .gs{font-size:12px;color:var(--mut)}
 .pb{height:6px;border-radius:3px;background:var(--ln);margin:6px 0}.pb i{display:block;height:100%;background:#3fae6a;border-radius:3px}
 .em{display:inline-flex;filter:url(#ol);line-height:1}nav.lt .em,.chip .em,#emp .em{filter:url(#od)}
+main[data-v=envios] .card,main[data-v=depositos] .card,main[data-v=pedidos] .card,main[data-v=metas] .card{box-shadow:0 6px 18px rgba(31,47,92,.13);border-color:transparent}
+.pc.dis{background:#e3e0d8;color:#9a968a;cursor:not-allowed;border-color:#e3e0d8}.pc.dis small{display:flex;align-items:center;gap:4px}
 .mc{display:inline-block;background:var(--ln);border-radius:8px;padding:4px 8px;margin:2px;font-size:13px}
 .pr{display:flex;justify-content:space-between;align-items:center;padding:6px 0}.pr input[type=color]{width:56px;height:34px;padding:2px}
 @media(max-width:760px){#burger{display:flex}nav{transform:translateX(-100%);transition:.2s;z-index:15}body.nav nav{transform:none}main{margin-left:0;padding:12px}
 .wk,.mg{grid-template-columns:1fr}.barrel.big{width:180px;height:270px}#logo img{max-width:100px}}
-</style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;600&family=Montserrat:wght@600;700&family=Raleway:wght@600;700&family=Oswald:wght@500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="ol"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#e8ecf8"/><feComposite in2="o" operator="in"/></filter><filter id="od"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#2b2a27"/><feComposite in2="o" operator="in"/></filter></svg>
 <header><button class="ib" id="burger" onclick="document.body.classList.toggle('nav')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div id="logo"><img id="logoimg" alt="Maega"></div><div id="title"></div>
@@ -76,6 +78,7 @@ const db=firebase.firestore(),au=firebase.auth(),FV=firebase.firestore.FieldValu
 const BR=['LTH','HI-TEC','AMERICA RACING','AGM','OPTIMA','MOTO BATERÍA','ACCESORIOS','GOODYEAR'];
 const BAT=BR.slice(0,5);
 const ICONS={
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 palette:'<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4a4.6 4.6 0 0 0 4.6-4.6C22 6 17.5 2 12 2z"/>',
 out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
 sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
@@ -103,7 +106,7 @@ const NAV=[['control','sliders','Control'],['promedio','chart','Promedio'],['env
 const COLS=['products','sales','orders','clients','shipments','deposits','config'];
 const DEF={icons:{},limit:300000,warn:250000,pct:90,prize:'Batería de carro',g:{bat:{t:0,c:0},moto:{t:0,c:0},acc:{t:0,c:0},goy:{t:0,c:0}}};
 const pad=n=>String(n).padStart(2,'0'),ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-let S={},uid,view='control',MES=ds(new Date()).slice(0,7),SEL={},cBr='LTH',cMode='venta',OPEN='';
+let S={},uid,view='control',MES=ds(new Date()).slice(0,7),SEL={},cBr='LTH',cMode='venta',OPEN='',pMode='prom',pDate=ds(new Date());
 const L=n=>'L '+Number(n||0).toLocaleString('es-HN',{maximumFractionDigits:2});
 const col=n=>db.collection('users').doc(uid).collection(n);
 const list=n=>Object.values(S[n]||{});
@@ -120,11 +123,14 @@ const DEFC={bg:'#f5f1e8',bar:'#1f2f5c',head:'#fffdf8',ac:'#d9342b',ti:'#1f2f5c'}
 const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
 function applyTheme(t){t=t||S.config?.theme||{};const c={...DEFC,...t},r=document.documentElement.style;
  [['bg','bg'],['bar','bar'],['head','head'],['ac','ac'],['ti','ti']].forEach(([a,b])=>r.setProperty('--'+a,c[b]));
+ r.setProperty('--tf',c.tf||'Inter');r.setProperty('--ts',(c.ts||20)+'px');
  r.setProperty('--ni',lum(c.bar)<.55?'#e8ecf8':'#2b2a27');r.setProperty('--hi',lum(c.head)<.55?'#fff':'#2b2a27');
  $('#nav').classList.toggle('lt',lum(c.bar)>=.55);
  const im=$('#logoimg'),u=t.logo||DL;if(im.getAttribute('src')!==u)im.src=u}
 function openTheme(){TT={...(S.config?.theme||{})};delete TT.id;const c={...DEFC,...TT},nm={bg:'Fondo',head:'Encabezado',bar:'Menú lateral',ac:'Acento (botones)',ti:'Color del título'};
  $('#mbody').innerHTML=`<h3>Paleta de colores</h3>${Object.keys(nm).map(k=>`<div class="pr"><span>${nm[k]}</span><input type="color" value="${c[k]}" oninput="TT['${k}']=this.value;applyTheme(TT)"></div>`).join('')}
+ <label>Tipografía del título</label><select onchange="TT.tf=this.value;applyTheme(TT)">${['Inter','Poppins','Montserrat','Raleway','Oswald','Playfair Display','Georgia'].map(f=>`<option ${(TT.tf||'Inter')==f?'selected':''}>${f}</option>`).join('')}</select>
+ <label>Tamaño del título: <span id="tsv">${TT.ts||20}</span> px</label><input type="range" min="14" max="40" value="${TT.ts||20}" style="width:100%" oninput="TT.ts=+this.value;$('#tsv').textContent=this.value;applyTheme(TT)">
  <label>Logo (imagen)</label><input type="file" accept="image/*" onchange="thLogo(this)">
  <p class="mut" style="font-size:12px">Sugerencia 60-30-10: 60% fondo claro, 30% menú y títulos en un color oscuro, 10% acento.</p>
  <div class="row"><button class="b" onclick="saveTheme()">Guardar</button><button class="b off" onclick="resetTheme()">Restablecer</button><button class="b off" onclick="closeTheme()">Cerrar</button></div>`;
@@ -148,20 +154,20 @@ function render(){applyTheme();
  $('#nav').innerHTML=NAV.map(n=>`<button class="${n[0]==view?'on':''}" title="${n[2]}" onclick="go('${n[0]}')">${navIc(I[n[0]],n[1])}</button>`).join('')+`<button class="lo" title="Colores" onclick="openTheme()">${ic('palette')}</button><button class="lo2" title="Salir" onclick="salir()">${ic('out')}</button>`;
  $('#title').textContent=NAV.find(x=>x[0]==view)[2];
  if(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)&&document.activeElement.dataset.keep){NR=true;return}
- $('#main').innerHTML=V[view]()}
+ $('#main').dataset.v=view;$('#main').innerHTML=V[view]()}
 const go=v=>{view=v;document.body.classList.remove('nav');render()};
 
 // ---------- Control ----------
 function stockTotal(){return list('products').reduce((a,p)=>a+p.qty*p.price,0)}
 function cls(t){const c=cfg();return t>c.limit?'rojo':t==c.limit?'naranja':t>=c.warn?'amarillo':'verde'}
-function togP(id){if(SEL[id])delete SEL[id];else SEL[id]=1;render()}
+function togP(id){if(S.products?.[id]?.qty<=0)return;if(SEL[id])delete SEL[id];else SEL[id]=1;render()}
 async function guardarVenta(){const b=db.batch();
  for(const id of Object.keys(SEL)){const p=S.products?.[id],q=SEL[id];if(!p)continue;if(q>p.qty)return alert(p.name+': solo hay '+p.qty);
   b.update(col('products').doc(id),{qty:FV.increment(-q)});
   b.set(col('sales').doc(),{pid:id,name:p.name,brand:p.brand,qty:q,price:p.price,date:hoy(),month:hoy().slice(0,7)})}
  await b.commit();SEL={};render()}
 function addProd(){const name=$('#pn').value.trim();if(!name)return;
- col('products').add({name,brand:$('#pb').value,qty:+$('#pq').value||0,price:+$('#pp').value||0})}
+ col('products').add({name,code:$('#pc').value.trim(),brand:$('#pb').value,qty:+$('#pq').value||0,price:+$('#pp').value||0})}
 function updP(id,f,v){col('products').doc(id).update({[f]:+v||0})}
 function delP(id){if(confirm('¿Eliminar producto?'))col('products').doc(id).delete()}
 async function vender(){const id=$('#vp').value,q=+$('#vq').value;const p=S.products?.[id];
@@ -175,29 +181,33 @@ const prodOpts=()=>'<option value="">-- modelo --</option>'+opt(list('products')
 // ---------- Vistas ----------
 const V={
 control(){const t=stockTotal(),c=cfg(),n=Object.keys(SEL).length;
- const top=`<div class="card"><div class="mut">Valor en inventario (límite ${L(c.limit)})</div><div class="tot ${cls(t)}">${L(t)}</div></div>
+ const top=`<div class="card"><div class="mut">Valor en inventario (límite ${L(c.limit)})</div><div class="tot ${cls(t)}">${L(t)} <span style="font-size:16px;font-weight:600;opacity:.9">· ${c.limit?(t/c.limit*100).toFixed(1):0}%</span></div></div>
  <div class="row seg"><button class="b ${cMode=='venta'?'':'off'}" onclick="cMode='venta';render()">Venta</button><button class="b ${cMode=='venta'?'off':''}" onclick="cMode='agregar';render()">Agregar producto</button></div>`;
  if(cMode=='venta'){const ps=list('products').filter(p=>p.brand==cBr).sort((a,b)=>a.name.localeCompare(b.name));
   return top+`<div class="chips">${BR.map(b=>`<button class="chip ${b==cBr?'on':''}" onclick="cBr='${b}';render()">${b}</button>`).join('')}</div>
-  <div class="pg">${ps.map(p=>{const q=SEL[p.id];return `<div class="pc ${q?'sel':''}" onclick="togP('${p.id}')"><b>${p.name}</b><small>Disp: ${p.qty}</small>${q?`<input type="number" min="1" value="${q}" data-keep=1 onclick="event.stopPropagation()" onchange="SEL['${p.id}']=Math.max(1,+this.value||1)">`:''}</div>`}).join('')||'<p class="mut">No hay productos en esta marca</p>'}</div>
+  <div class="pg">${ps.map(p=>{const q=SEL[p.id];if(p.qty<=0)return `<div class="pc dis"><b>${p.name}</b>${p.code?`<small>${p.code}</small>`:''}<small>${ic('lock',14)} No hay</small></div>`;return `<div class="pc ${q?'sel':''}" onclick="togP('${p.id}')"><b>${p.name}</b>${p.code?`<small>${p.code}</small>`:''}<small>Disp: ${p.qty}</small>${q?`<input type="number" min="1" value="${q}" data-keep=1 onclick="event.stopPropagation()" onchange="SEL['${p.id}']=Math.max(1,+this.value||1)">`:''}</div>`}).join('')||'<p class="mut">No hay productos en esta marca</p>'}</div>
   ${n?`<button class="b fab" onclick="guardarVenta()">Guardar (${n})</button>`:''}`}
- return top+`<div class="card"><h3>Agregar producto</h3><div class="row"><input id="pn" placeholder="Nombre / modelo" data-keep=1>
+ return top+`<div class="card"><h3>Agregar producto</h3><div class="row"><input id="pn" placeholder="Nombre" data-keep=1><input id="pc" placeholder="Código" data-keep=1 style="width:120px">
  <select id="pb" data-keep=1>${opt(BR,b=>`<option>${b}</option>`)}</select>
  <input id="pq" type="number" placeholder="Cantidad" style="width:90px" data-keep=1><input id="pp" type="number" placeholder="Precio L" style="width:100px" data-keep=1>
  <button class="b" onclick="addProd()">Agregar</button></div></div>
- <div class="card sc"><table><tr><th>Modelo</th><th>Marca</th><th>Cant.</th><th>Precio</th><th>Valor</th><th></th></tr>
- ${opt(list('products').sort((a,b)=>a.brand.localeCompare(b.brand)||a.name.localeCompare(b.name)),p=>`<tr><td>${p.name}</td><td>${p.brand}</td>
+ <div class="card sc"><table><tr><th>Nombre</th><th>Código</th><th>Marca</th><th>Cant.</th><th>Precio</th><th>Valor</th><th></th></tr>
+ ${opt(list('products').sort((a,b)=>a.brand.localeCompare(b.brand)||a.name.localeCompare(b.name)),p=>`<tr><td>${p.name}</td><td>${p.code||''}</td><td>${p.brand}</td>
  <td><input type="number" value="${p.qty}" data-keep=1 onchange="updP('${p.id}','qty',this.value)"></td>
  <td><input type="number" value="${p.price}" data-keep=1 onchange="updP('${p.id}','price',this.value)"></td>
  <td>${L(p.qty*p.price)}</td><td><button class="b x" onclick="delP('${p.id}')">✕</button></td></tr>`)}</table></div>`},
 
-promedio(){const m={},now=new Date();
- list('sales').forEach(s=>{const k=s.name+'|'+s.brand,o=m[k]=m[k]||{k,name:s.name,brand:s.brand,q:0,first:s.month,mo:{}};o.q+=s.qty;o.mo[s.month]=(o.mo[s.month]||0)+s.qty;if(s.month<o.first)o.first=s.month});
- const mm=x=>{const[y,mo]=x.split('-');return(now.getFullYear()-y)*12+now.getMonth()+1-mo+1};
- const r=Object.values(m).map(x=>({...x,avg:x.q/mm(x.first)})).sort((a,b)=>b.avg-a.avg);
- return `<div class="card sc"><p class="mut">Toca un modelo para ver cuánto vendiste cada mes. En amarillo: los 10 más vendidos.</p><table><tr><th>#</th><th>Modelo</th><th>Marca</th><th>Total</th><th>Prom./mes</th></tr>
- ${opt(r,(x,i)=>`<tr class="${i<10?'top':''}" style="cursor:pointer" data-k="${x.k.replace(/"/g,'&quot;')}" onclick="OPEN=OPEN==this.dataset.k?'':this.dataset.k;render()"><td>${i+1}</td><td>${x.name}</td><td>${x.brand}</td><td>${x.q}</td><td>${x.avg.toFixed(1)}</td></tr>
- ${OPEN==x.k?`<tr><td colspan="5">${Object.keys(x.mo).sort().reverse().map(k=>`<span class="mc">${k}: <b>${x.mo[k]}</b></span>`).join('')}</td></tr>`:''}`)}</table></div>`},
+promedio(){const MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],ml=k=>{const[y,m]=k.split('-');return MN[m-1]+' del '+y};
+ const tabs=`<div class="row seg"><button class="b ${pMode=='prom'?'':'off'}" onclick="pMode='prom';render()">Promedio</button><button class="b ${pMode=='dia'?'':'off'}" onclick="pMode='dia';render()">Ventas por día</button></div>`;
+ if(pMode=='dia'){const ss=list('sales').filter(x=>x.date==pDate),tot=ss.reduce((a,x)=>a+x.qty,0);
+  return tabs+`<div class="card"><div class="row"><input type="date" value="${pDate}" data-keep=1 onchange="pDate=this.value||hoy();this.blur();render()"><b>Total vendido: ${tot}</b></div></div>
+  <div class="card sc"><table><tr><th>Nombre</th><th>Código</th><th>Marca</th><th>Cant.</th></tr>${opt(ss,x=>`<tr><td>${x.name}</td><td>${S.products?.[x.pid]?.code||''}</td><td>${x.brand}</td><td>${x.qty}</td></tr>`)}</table>${ss.length?'':'<p class="mut">No hubo ventas ese día</p>'}</div>`}
+ const m={};
+ list('sales').forEach(x=>{const k=x.name+'|'+x.brand,o=m[k]=m[k]||{k,name:x.name,brand:x.brand,q:0,mo:{}};o.q+=x.qty;o.mo[x.month]=(o.mo[x.month]||0)+x.qty});
+ const r=Object.values(m).map(x=>({...x,avg:x.q/Math.max(1,Object.keys(x.mo).length)})).sort((a,b)=>b.avg-a.avg),T=r.reduce((a,x)=>a+x.q,0)||1;
+ return tabs+`<div class="card sc"><table><tr><th>#</th><th>Modelo</th><th>Marca</th><th>Total</th><th>Prom./mes</th><th>%</th></tr>
+ ${opt(r,(x,i)=>`<tr class="${i<10?'top':''}" style="cursor:pointer" data-k="${x.k.replace(/"/g,'&quot;')}" onclick="OPEN=OPEN==this.dataset.k?'':this.dataset.k;render()"><td>${i+1}</td><td>${x.name}</td><td>${x.brand}</td><td>${x.q}</td><td>${x.avg.toFixed(1)}</td><td>${(x.q/T*100).toFixed(1)}%</td></tr>
+ ${OPEN==x.k?`<tr><td colspan="6">${Object.keys(x.mo).sort().reverse().map(k=>`<span class="mc">${ml(k)}: <b>${x.mo[k]}</b></span>`).join('')}</td></tr>`:''}`)}</table></div>`},
 
 envios(){const[y,mo]=MES.split('-').map(Number),dim=new Date(y,mo,0).getDate(),nw=Math.ceil(dim/7);let T={used:0,recv:0,warr:0},h='';
  for(let i=1;i<=nw;i++){const id=MES+'-w'+i,d=S.shipments?.[id]||{};['used','recv','warr'].forEach(k=>T[k]+=+d[k]||0);
@@ -207,7 +217,7 @@ envios(){const[y,mo]=MES.split('-').map(Number),dim=new Date(y,mo,0).getDate(),n
  <div><label>Garantías enviadas</label><input type="number" data-keep=1 value="${d.warr||0}" onchange="setS('${id}','warr',+this.value)"></div></div>
  <div class="row"><div><label>Enviado con</label><input data-keep=1 value="${d.who||''}" onchange="setS('${id}','who',this.value)"></div>
  <div><label>Día y hora</label><input type="datetime-local" data-keep=1 value="${d.when||''}" onchange="setS('${id}','when',this.value)"></div></div></div>`}
- return `<div class="card"><div class="row"><input type="month" value="${MES}" data-keep=1 onchange="MES=this.value;render()"></div>
+ return `<div class="card"><div class="row"><input type="month" value="${MES}" data-keep=1 onchange="MES=this.value;this.blur();render()"></div>
  <h3 style="margin-top:10px">Totales del mes</h3>Usadas enviadas: <b>${T.used}</b> · Recibidas: <b>${T.recv}</b> · Garantías enviadas: <b>${T.warr}</b></div>`+`<div class="wk" style="--c:${nw>4?3:2}">${h}</div>`},
 
 depositos(){const[y,mo]=MES.split('-').map(Number),dim=new Date(y,mo,0).getDate(),B={};let gt=0;
@@ -217,12 +227,12 @@ depositos(){const[y,mo]=MES.split('-').map(Number),dim=new Date(y,mo,0).getDate(
   const cells=[0,1,2].map(i=>{const dt=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i),id=ds(dt),a=+(S.deposits?.[id]?.amt)||0;t+=a;
    return `<div class="${id.slice(0,7)!=MES?'ap':''}"><label>${nm[dt.getDay()]} ${dt.getDate()} ${mn[dt.getMonth()]}</label><input inputmode="decimal" data-keep=1 value="${a?a.toLocaleString('en-US',{maximumFractionDigits:2}):''}" onfocus="this.value=this.value.replace(/,/g,'');this.select()" onblur="fmtI(this)" onchange="setD('${id}',this.value)"></div>`}).join('');
   gt+=t;return `<div class="card dc"><div class="row">${cells}</div><div class="dt">Depósito: <b>${L(t)}</b></div></div>`}).join('');
- return `<div class="card"><input type="month" value="${MES}" data-keep=1 onchange="MES=this.value;render()"> <b style="margin-left:10px">Total del mes: ${L(gt)}</b><div class="mut" style="margin-top:6px;font-size:12px">Los días en color café son del mes vecino, para completar los 3 días.</div></div><div class="dg">${cards}</div>`},
+ return `<div class="card"><input type="month" value="${MES}" data-keep=1 onchange="MES=this.value;this.blur();render()"> <b style="margin-left:10px">Total del mes: ${L(gt)}</b><div class="mut" style="margin-top:6px;font-size:12px">Los días en color café son del mes vecino, para completar los 3 días.</div></div><div class="dg">${cards}</div>`},
 
 pedidos(){const o=list('orders'),t=o.reduce((a,x)=>a+x.qty*x.price,0);
  return `<div class="card"><h3>Agregar al pedido</h3><div class="row"><select id="op" data-keep=1>${prodOpts()}</select>
  <input id="oq" type="number" placeholder="Cantidad" style="width:100px" data-keep=1><button class="b" onclick="addO()">Agregar</button></div></div>
- <div class="card"><h3>Nuevo modelo / producto</h3><div class="row"><input id="nn" placeholder="Nombre" data-keep=1>
+ <div class="card"><h3>Nuevo modelo / producto</h3><div class="row"><input id="nn" placeholder="Nombre" data-keep=1><input id="nc" placeholder="Código" data-keep=1 style="width:120px">
  <select id="nb" data-keep=1>${opt(BR,b=>`<option>${b}</option>`)}</select><input id="np" type="number" placeholder="Precio L" style="width:100px" data-keep=1>
  <button class="b" onclick="newM()">Crear modelo</button></div></div>
  <div class="card sc"><h3>Pedido actual</h3><table><tr><th>Modelo</th><th>Marca</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr>
@@ -254,7 +264,7 @@ const setC=(id,f,v)=>col('clients').doc(id).set({[f]:+v||0},{merge:true});
 const addC=()=>{const n=$('#cn').value.trim();if(n)col('clients').add({name:n,code:$('#cc').value})};
 function addO(){const p=S.products?.[$('#op').value],q=+$('#oq').value;if(!p||q<=0)return;
  col('orders').add({pid:p.id,name:p.name,brand:p.brand,price:p.price,qty:q})}
-async function newM(){const name=$('#nn').value.trim();if(!name)return;await col('products').add({name,brand:$('#nb').value,qty:0,price:+$('#np').value||0});$('#nn').value='';$('#np').value=''}
+async function newM(){const name=$('#nn').value.trim();if(!name)return;await col('products').add({name,code:$('#nc').value.trim(),brand:$('#nb').value,qty:0,price:+$('#np').value||0});$('#nn').value='';$('#nc').value='';$('#np').value=''}
 async function recibir(){const o=list('orders');if(!o.length||!confirm('¿Ya recibiste este pedido? Se sumará a Control.'))return;
  const b=db.batch();o.forEach(x=>{b.update(col('products').doc(x.pid),{qty:FV.increment(x.qty)});b.delete(col('orders').doc(x.id))});
  await b.commit();go('control')}
