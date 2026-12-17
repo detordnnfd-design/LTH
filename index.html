@@ -6,7 +6,7 @@
 :root{--bg:#f5f0e6;--card:#fffdf7;--tx:#2b2a27;--mut:#7a766b;--ac:#2f6fdf;--ln:#e3dccb;--bar:#ebe4d2}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx)}
 header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bar);display:flex;align-items:center;gap:12px;padding:0 12px;z-index:10}
-#logo{width:56px;display:flex;align-items:center;font-weight:800;color:var(--ac)}#logo img{max-height:40px;max-width:56px}
+#logo{display:flex;align-items:center;font-weight:800;color:var(--ac)}#logo img{max-height:34px;max-width:130px}#burger{display:none}
 #title{flex:1;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
 nav{position:fixed;top:56px;left:0;bottom:0;width:56px;background:var(--bar);display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px}
 nav button,.ib{width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--tx);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
@@ -30,8 +30,25 @@ tr.top td{background:#f2ff3d;color:#000;font-weight:700}
 label{display:block;margin:8px 0 2px;color:var(--mut);font-size:13px}.mut{color:var(--mut)}
 .ig{display:flex;flex-wrap:wrap;gap:6px}.ig button{width:40px;height:40px;border:1px solid var(--ln);background:#fff;border-radius:8px;color:var(--tx);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 .ig button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px 0}.chip{border:0;border-radius:16px;padding:7px 12px;background:var(--card);color:var(--tx);cursor:pointer;white-space:nowrap;font-size:13px;display:inline-flex;align-items:center;gap:6px}.chip.on{background:var(--ac);color:#fff}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:80px}
+.pc{background:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}.pc.sel{background:#3fae6a;color:#fff}.pc small{opacity:.8}.pc input{width:100%;margin-top:4px}
+.seg{margin-bottom:12px}button.b.off{background:var(--bar);color:var(--tx)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:12;padding:14px 20px!important;font-size:16px!important;border-radius:28px!important}
+.wk{display:grid;gap:14px;grid-template-columns:repeat(var(--c),1fr)}.wk .card{margin:0}.wk input{width:100%}.wk .row>div{flex:1;min-width:90px}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.dg .card{margin:0;padding:10px}
+.dc .row{flex-wrap:nowrap;gap:6px}.dc .row>div{flex:1;min-width:0}.dc input{width:100%;padding:6px}.dc .dt{margin-top:6px}.dc label{margin:0 0 2px;font-size:12px}
+.ap label{color:#c0841a}.ap input{background:#f3ecd9}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bl{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ln)}
+.bigb{display:flex;flex-direction:column;align-items:center;gap:16px}.barrel.big{width:240px;height:360px}.barrel.big b{font-size:40px}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.gg .card{margin:0}
+.em{display:inline-flex;filter:url(#ol);line-height:1}.mc{display:inline-block;background:var(--bar);border-radius:8px;padding:4px 8px;margin:2px;font-size:13px}
+nav .lo{margin-top:auto;margin-bottom:12px}
+@media(max-width:760px){#burger{display:flex}nav{transform:translateX(-100%);transition:.2s;z-index:15;top:56px}body.nav nav{transform:none}main{margin-left:0}
+.wk,.mg{grid-template-columns:1fr}.barrel.big{width:180px;height:270px}#logo img{max-width:90px}}
 </style></head><body>
-<header><div id="logo"><img src="logo.png" alt="" onerror="this.replaceWith('LOGO')"></div><div id="title"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="ol"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#2b2a27"/><feComposite in2="o" operator="in"/></filter></svg>
+<header><button class="ib" id="burger" onclick="document.body.classList.toggle('nav')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div id="logo"><img src="logo.png" alt="" onerror="this.replaceWith('LOGO')"></div><div id="title"></div>
 <button class="ib" id="gear" onclick="openCfg()" title="Ajustes"></button></header>
 <nav id="nav"></nav><main id="main"></main>
 <div id="modal"><div id="mbody"></div></div>
@@ -55,6 +72,7 @@ const db=firebase.firestore(),au=firebase.auth(),FV=firebase.firestore.FieldValu
 const BR=['LTH','HI-TEC','AMERICA RACING','AGM','OPTIMA','MOTO BATERÍA','ACCESORIOS','GOODYEAR'];
 const BAT=BR.slice(0,5);
 const ICONS={
+out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
 sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
 chart:'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
 truck:'<rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
@@ -75,35 +93,46 @@ wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l
 heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
 gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 const ic=(k,z=24)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||ICONS.star}</svg>`;
+const navIc=(v,d,z=24)=>v?(ICONS[v]?ic(v,z):`<span class="em" style="font-size:${z-2}px">${v}</span>`):ic(d,z);
 const NAV=[['control','sliders','Control'],['promedio','chart','Promedio'],['envios','truck','Envíos y entregas'],['depositos','bank','Registro de depósitos'],['pedidos','box','Pedidos'],['metas','target','Metas'],['clientes','users','Clientes']];
 const COLS=['products','sales','orders','clients','shipments','deposits','config'];
 const DEF={icons:{},limit:300000,warn:250000,pct:90,prize:'Batería de carro',g:{bat:{t:0,c:0},moto:{t:0,c:0},acc:{t:0,c:0},goy:{t:0,c:0}}};
-let S={},uid,view='control',MES=new Date().toISOString().slice(0,7);
+const pad=n=>String(n).padStart(2,'0'),ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let S={},uid,view='control',MES=ds(new Date()).slice(0,7),SEL={},cBr='LTH',cMode='venta',OPEN='';
 const L=n=>'L '+Number(n||0).toLocaleString('es-HN',{maximumFractionDigits:2});
 const col=n=>db.collection('users').doc(uid).collection(n);
 const list=n=>Object.values(S[n]||{});
 const cfg=()=>{const c=S.config?.main||{};return {...DEF,...c,g:{...DEF.g,...(c.g||{})},icons:{...(c.icons||{})}}};
-const hoy=()=>new Date().toISOString().slice(0,10);
+const hoy=()=>ds(new Date());
 const opt=(a,f)=>a.map(f).join('');
 
 function auth(t){const e=$('#em').value,p=$('#pw').value;
  (t=='in'?au.signInWithEmailAndPassword(e,p):au.createUserWithEmailAndPassword(e,p)).catch(x=>$('#err').textContent=x.message)}
 const $=s=>document.querySelector(s);
-au.onAuthStateChanged(u=>{if(!u){$('#login').style.display='flex';return}
+let UN=[];
+au.onAuthStateChanged(u=>{UN.forEach(f=>f());UN=[];
+ if(!u){uid=null;S={};SEL={};$('#main').innerHTML='';$('#modal').style.display='none';$('#pw').value='';$('#err').textContent='';$('#login').style.display='flex';return}
  uid=u.uid;$('#login').style.display='none';
- COLS.forEach(n=>col(n).onSnapshot(s=>{S[n]={};s.forEach(d=>S[n][d.id]={id:d.id,...d.data()});render()}))});
+ UN=COLS.map(n=>col(n).onSnapshot(s=>{S[n]={};s.forEach(d=>S[n][d.id]={id:d.id,...d.data()});render()},e=>console.error(e)))});
+function salir(){au.signOut()}
 
 function render(){
- const I=cfg().icons,ik=x=>I[x[0]]||x[1];
- $('#nav').innerHTML=NAV.map(n=>`<button class="${n[0]==view?'on':''}" title="${n[2]}" onclick="go('${n[0]}')">${ic(ik(n))}</button>`).join('');
- const n=NAV.find(x=>x[0]==view);$('#title').innerHTML=ic(ik(n))+'<span>'+n[2]+'</span>';
+ const I=cfg().icons;
+ $('#nav').innerHTML=NAV.map(n=>`<button class="${n[0]==view?'on':''}" title="${n[2]}" onclick="go('${n[0]}')">${navIc(I[n[0]],n[1])}</button>`).join('')+`<button class="lo" title="Salir" onclick="salir()">${ic('out')}</button>`;
+ $('#title').textContent=NAV.find(x=>x[0]==view)[2];
  if(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName)&&document.activeElement.dataset.keep)return;
  $('#main').innerHTML=V[view]()}
-const go=v=>{view=v;render()};
+const go=v=>{view=v;document.body.classList.remove('nav');render()};
 
 // ---------- Control ----------
 function stockTotal(){return list('products').reduce((a,p)=>a+p.qty*p.price,0)}
 function cls(t){const c=cfg();return t>c.limit?'rojo':t==c.limit?'naranja':t>=c.warn?'amarillo':'verde'}
+function togP(id){if(SEL[id])delete SEL[id];else SEL[id]=1;render()}
+async function guardarVenta(){const b=db.batch();
+ for(const id of Object.keys(SEL)){const p=S.products?.[id],q=SEL[id];if(!p)continue;if(q>p.qty)return alert(p.name+': solo hay '+p.qty);
+  b.update(col('products').doc(id),{qty:FV.increment(-q)});
+  b.set(col('sales').doc(),{pid:id,name:p.name,brand:p.brand,qty:q,price:p.price,date:hoy(),month:hoy().slice(0,7)})}
+ await b.commit();SEL={};render()}
 function addProd(){const name=$('#pn').value.trim();if(!name)return;
  col('products').add({name,brand:$('#pb').value,qty:+$('#pq').value||0,price:+$('#pp').value||0})}
 function updP(id,f,v){col('products').doc(id).update({[f]:+v||0})}
@@ -118,11 +147,14 @@ const prodOpts=()=>'<option value="">-- modelo --</option>'+opt(list('products')
 
 // ---------- Vistas ----------
 const V={
-control(){const t=stockTotal(),c=cfg();
- return `<div class="card"><div class="mut">Valor en inventario (límite ${L(c.limit)})</div><div class="tot ${cls(t)}">${L(t)}</div></div>
- <div class="card"><h3>Venta</h3><div class="row"><select id="vp" data-keep=1>${prodOpts()}</select>
- <input id="vq" type="number" min="1" placeholder="Cantidad" style="width:100px" data-keep=1><button class="b" onclick="vender()">Aceptar</button></div></div>
- <div class="card"><h3>Agregar producto</h3><div class="row"><input id="pn" placeholder="Nombre / modelo" data-keep=1>
+control(){const t=stockTotal(),c=cfg(),n=Object.keys(SEL).length;
+ const top=`<div class="card"><div class="mut">Valor en inventario (límite ${L(c.limit)})</div><div class="tot ${cls(t)}">${L(t)}</div></div>
+ <div class="row seg"><button class="b ${cMode=='venta'?'':'off'}" onclick="cMode='venta';render()">Venta</button><button class="b ${cMode=='venta'?'off':''}" onclick="cMode='agregar';render()">Agregar producto</button></div>`;
+ if(cMode=='venta'){const ps=list('products').filter(p=>p.brand==cBr).sort((a,b)=>a.name.localeCompare(b.name));
+  return top+`<div class="chips">${BR.map(b=>`<button class="chip ${b==cBr?'on':''}" onclick="cBr='${b}';render()">${b}</button>`).join('')}</div>
+  <div class="pg">${ps.map(p=>{const q=SEL[p.id];return `<div class="pc ${q?'sel':''}" onclick="togP('${p.id}')"><b>${p.name}</b><small>Disp: ${p.qty}</small>${q?`<input type="number" min="1" value="${q}" data-keep=1 onclick="event.stopPropagation()" onchange="SEL['${p.id}']=Math.max(1,+this.value||1)">`:''}</div>`}).join('')||'<p class="mut">No hay productos en esta marca</p>'}</div>
+  ${n?`<button class="b fab" onclick="guardarVenta()">Guardar (${n})</button>`:''}`}
+ return top+`<div class="card"><h3>Agregar producto</h3><div class="row"><input id="pn" placeholder="Nombre / modelo" data-keep=1>
  <select id="pb" data-keep=1>${opt(BR,b=>`<option>${b}</option>`)}</select>
  <input id="pq" type="number" placeholder="Cantidad" style="width:90px" data-keep=1><input id="pp" type="number" placeholder="Precio L" style="width:100px" data-keep=1>
  <button class="b" onclick="addProd()">Agregar</button></div></div>
@@ -132,11 +164,13 @@ control(){const t=stockTotal(),c=cfg();
  <td><input type="number" value="${p.price}" data-keep=1 onchange="updP('${p.id}','price',this.value)"></td>
  <td>${L(p.qty*p.price)}</td><td><button class="b x" onclick="delP('${p.id}')">✕</button></td></tr>`)}</table></div>`},
 
-promedio(){const m={};list('sales').forEach(s=>{const k=s.name+'|'+s.brand;(m[k]=m[k]||{name:s.name,brand:s.brand,q:0,first:s.month}).q+=s.qty;if(s.month<m[k].first)m[k].first=s.month});
- const now=new Date(),mm=x=>{const[y,mo]=x.split('-');return(now.getFullYear()-y)*12+now.getMonth()+1-mo+1};
+promedio(){const m={},now=new Date();
+ list('sales').forEach(s=>{const k=s.name+'|'+s.brand,o=m[k]=m[k]||{k,name:s.name,brand:s.brand,q:0,first:s.month,mo:{}};o.q+=s.qty;o.mo[s.month]=(o.mo[s.month]||0)+s.qty;if(s.month<o.first)o.first=s.month});
+ const mm=x=>{const[y,mo]=x.split('-');return(now.getFullYear()-y)*12+now.getMonth()+1-mo+1};
  const r=Object.values(m).map(x=>({...x,avg:x.q/mm(x.first)})).sort((a,b)=>b.avg-a.avg);
- return `<div class="card sc"><p class="mut">Promedio mensual desde la primera venta de cada modelo. En amarillo: los 10 más vendidos.</p><table><tr><th>#</th><th>Modelo</th><th>Marca</th><th>Total vendido</th><th>Promedio / mes</th></tr>
- ${opt(r,(x,i)=>`<tr class="${i<10?'top':''}"><td>${i+1}</td><td>${x.name}</td><td>${x.brand}</td><td>${x.q}</td><td>${x.avg.toFixed(1)}</td></tr>`)}</table></div>`},
+ return `<div class="card sc"><p class="mut">Toca un modelo para ver cuánto vendiste cada mes. En amarillo: los 10 más vendidos.</p><table><tr><th>#</th><th>Modelo</th><th>Marca</th><th>Total</th><th>Prom./mes</th></tr>
+ ${opt(r,(x,i)=>`<tr class="${i<10?'top':''}" style="cursor:pointer" data-k="${x.k.replace(/"/g,'&quot;')}" onclick="OPEN=OPEN==this.dataset.k?'':this.dataset.k;render()"><td>${i+1}</td><td>${x.name}</td><td>${x.brand}</td><td>${x.q}</td><td>${x.avg.toFixed(1)}</td></tr>
+ ${OPEN==x.k?`<tr><td colspan="5">${Object.keys(x.mo).sort().reverse().map(k=>`<span class="mc">${k}: <b>${x.mo[k]}</b></span>`).join('')}</td></tr>`:''}`)}</table></div>`},
 
 envios(){const[y,mo]=MES.split('-').map(Number),dim=new Date(y,mo,0).getDate(),nw=Math.ceil(dim/7);let T={used:0,recv:0,warr:0},h='';
  for(let i=1;i<=nw;i++){const id=MES+'-w'+i,d=S.shipments?.[id]||{};['used','recv','warr'].forEach(k=>T[k]+=+d[k]||0);
@@ -147,36 +181,36 @@ envios(){const[y,mo]=MES.split('-').map(Number),dim=new Date(y,mo,0).getDate(),n
  <div class="row"><div><label>Enviado con</label><input data-keep=1 value="${d.who||''}" onchange="setS('${id}','who',this.value)"></div>
  <div><label>Día y hora</label><input type="datetime-local" data-keep=1 value="${d.when||''}" onchange="setS('${id}','when',this.value)"></div></div></div>`}
  return `<div class="card"><div class="row"><input type="month" value="${MES}" data-keep=1 onchange="MES=this.value;render()"></div>
- <h3 style="margin-top:10px">Totales del mes</h3>Usadas enviadas: <b>${T.used}</b> · Recibidas: <b>${T.recv}</b> · Garantías enviadas: <b>${T.warr}</b></div>`+h},
+ <h3 style="margin-top:10px">Totales del mes</h3>Usadas enviadas: <b>${T.used}</b> · Recibidas: <b>${T.recv}</b> · Garantías enviadas: <b>${T.warr}</b></div>`+`<div class="wk" style="--c:${nw>4?3:2}">${h}</div>`},
 
 depositos(){const[y,mo]=MES.split('-').map(Number),dim=new Date(y,mo,0).getDate(),B={};let gt=0;
- for(let d=1;d<=dim;d++){const dt=new Date(y,mo-1,d),w=dt.getDay();if(!w)continue;
-  const mon=new Date(y,mo-1,d-((w+6)%7)).toISOString().slice(0,10),k=mon+(w<=3?'A':'B');(B[k]=B[k]||[]).push(d)}
- const nm=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
- const rows=Object.keys(B).sort().map(k=>{let t=0;const cells=B[k].map(d=>{const id=`${MES}-${String(d).padStart(2,'0')}`,a=+(S.deposits?.[id]?.amt)||0;t+=a;
-  return `<div><label>${nm[new Date(y,mo-1,d).getDay()]} ${d}</label><input type="number" data-keep=1 value="${a||''}" onchange="setD('${id}',this.value)"></div>`}).join('');gt+=t;
-  return `<div class="card"><div class="row">${cells}<div><label>Total a depositar</label><b style="font-size:20px">${L(t)}</b></div></div></div>`}).join('');
- return `<div class="card"><input type="month" value="${MES}" data-keep=1 onchange="MES=this.value;render()"> <b style="margin-left:10px">Total del mes: ${L(gt)}</b></div>`+rows},
+ for(let d=1;d<=dim;d++){const w=new Date(y,mo-1,d).getDay();if(!w)continue;const st=new Date(y,mo-1,d-(w<=3?w-1:w-4));B[ds(st)]=st}
+ const nm=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],mn=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+ const cards=Object.keys(B).sort().map(k=>{const st=B[k];let t=0;
+  const cells=[0,1,2].map(i=>{const dt=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i),id=ds(dt),a=+(S.deposits?.[id]?.amt)||0;t+=a;
+   return `<div class="${id.slice(0,7)!=MES?'ap':''}"><label>${nm[dt.getDay()]} ${dt.getDate()} ${mn[dt.getMonth()]}</label><input type="number" data-keep=1 value="${a||''}" onchange="setD('${id}',this.value)"></div>`}).join('');
+  gt+=t;return `<div class="card dc"><div class="row">${cells}</div><div class="dt">Depósito: <b>${L(t)}</b></div></div>`}).join('');
+ return `<div class="card"><input type="month" value="${MES}" data-keep=1 onchange="MES=this.value;render()"> <b style="margin-left:10px">Total del mes: ${L(gt)}</b><div class="mut" style="margin-top:6px;font-size:12px">Los días en color café son del mes vecino, para completar los 3 días.</div></div><div class="dg">${cards}</div>`},
 
 pedidos(){const o=list('orders'),t=o.reduce((a,x)=>a+x.qty*x.price,0);
  return `<div class="card"><h3>Agregar al pedido</h3><div class="row"><select id="op" data-keep=1>${prodOpts()}</select>
  <input id="oq" type="number" placeholder="Cantidad" style="width:100px" data-keep=1><button class="b" onclick="addO()">Agregar</button></div></div>
  <div class="card"><h3>Nuevo modelo / producto</h3><div class="row"><input id="nn" placeholder="Nombre" data-keep=1>
  <select id="nb" data-keep=1>${opt(BR,b=>`<option>${b}</option>`)}</select><input id="np" type="number" placeholder="Precio L" style="width:100px" data-keep=1>
- <input id="nq" type="number" placeholder="Cantidad" style="width:90px" data-keep=1><button class="b" onclick="newM()">Crear y pedir</button></div></div>
+ <button class="b" onclick="newM()">Crear modelo</button></div></div>
  <div class="card sc"><h3>Pedido actual</h3><table><tr><th>Modelo</th><th>Marca</th><th>Cant.</th><th>Precio</th><th>Subtotal</th><th></th></tr>
  ${opt(o,x=>`<tr><td>${x.name}</td><td>${x.brand}</td><td>${x.qty}</td><td>${L(x.price)}</td><td>${L(x.qty*x.price)}</td><td><button class="b x" onclick="col('orders').doc('${x.id}').delete()">✕</button></td></tr>`)}</table>
- <p><b>Total: ${L(t)}</b></p><button class="b" onclick="recibir()">Guardar (ya recibí) → pasa a Control</button></div>`},
+ <p><b>Total: ${L(t)}</b></p><button class="b" onclick="recibir()">Guardar</button></div>`},
 
 metas(){const c=cfg(),m=list('sales').filter(s=>s.month==hoy().slice(0,7)),n=f=>m.filter(f).reduce((a,s)=>a+s.qty,0);
  const G=[['bat','Baterías',n(s=>BAT.includes(s.brand))],['moto','Motobaterías',n(s=>s.brand=='MOTO BATERÍA')],['acc','Accesorios',n(s=>s.brand=='ACCESORIOS')],['goy','Goodyear',n(s=>s.brand=='GOODYEAR')]];
  let ts=0,tt=0,gan=0;
  const cards=G.map(([k,nm,v])=>{const t=c.g[k].t,p=t?v/t*100:0;ts+=v;tt+=t;const ok=t&&p>=c.pct;if(ok)gan+=v*c.g[k].c;
-  return `<div class="card"><b>${nm}</b>: ${v} / ${t} (${p.toFixed(0)}%) ${ok?'✅ meta lograda':''}<br><span class="mut">Ganancia por unidad: ${L(c.g[k].c)}</span></div>`}).join('');
+  return `<div class="card"><b>${nm}</b><div class="tot ${ok?'verde':'amarillo'}" style="font-size:22px;margin:8px 0">${v} / ${t}</div><div>${p.toFixed(0)}% ${ok?'✅ meta lograda':''}</div><span class="mut">Ganancia por unidad: ${L(c.g[k].c)}</span></div>`}).join('');
  const P=tt?Math.min(100,ts/tt*100):0;
- return `<div class="card row" style="gap:20px"><div class="barrel"><div class="fill" style="height:${P}%"></div><b>${P.toFixed(0)}%</b></div>
- <div><h3>🎁 ${c.prize}</h3>Se gana al llegar al ${c.pct}%<br><br>Ganancia en efectivo estimada:<div class="tot verde">${L(gan)}</div></div></div>
- <div class="card"><b>Por marca (este mes)</b><br>${BR.map(b=>b+': '+m.filter(s=>s.brand==b).reduce((a,s)=>a+s.qty,0)).join(' · ')}</div>`+cards},
+ return `<div class="mg"><div class="card"><h3>Ventas por marca (este mes)</h3>${BR.map(b=>`<div class="bl"><span>${b}</span><b>${m.filter(s=>s.brand==b).reduce((a,s)=>a+s.qty,0)}</b></div>`).join('')}</div>
+ <div class="card bigb"><div class="mut">🎁 ${c.prize}</div><div class="barrel big"><div class="fill" style="height:${P}%"></div><b>${P.toFixed(0)}%</b></div>
+ <div style="text-align:center">Ganancia en efectivo<div class="tot verde">${L(gan)}</div></div></div></div><div class="gg">${cards}</div>`},
 
 clientes(){const y=new Date().getFullYear();
  return `<div class="card"><h3>Nuevo cliente</h3><div class="row"><input id="cn" placeholder="Nombre" data-keep=1><input id="cc" placeholder="Código" data-keep=1>
@@ -193,18 +227,19 @@ const setC=(id,f,v)=>col('clients').doc(id).set({[f]:+v||0},{merge:true});
 const addC=()=>{const n=$('#cn').value.trim();if(n)col('clients').add({name:n,code:$('#cc').value})};
 function addO(){const p=S.products?.[$('#op').value],q=+$('#oq').value;if(!p||q<=0)return;
  col('orders').add({pid:p.id,name:p.name,brand:p.brand,price:p.price,qty:q})}
-async function newM(){const name=$('#nn').value.trim();if(!name)return;
- const r=await col('products').add({name,brand:$('#nb').value,qty:0,price:+$('#np').value||0});
- const q=+$('#nq').value;if(q>0)col('orders').add({pid:r.id,name,brand:$('#nb').value,price:+$('#np').value||0,qty:q})}
+async function newM(){const name=$('#nn').value.trim();if(!name)return;await col('products').add({name,brand:$('#nb').value,qty:0,price:+$('#np').value||0});$('#nn').value='';$('#np').value=''}
 async function recibir(){const o=list('orders');if(!o.length||!confirm('¿Ya recibiste este pedido? Se sumará a Control.'))return;
  const b=db.batch();o.forEach(x=>{b.update(col('products').doc(x.pid),{qty:FV.increment(x.qty)});b.delete(col('orders').doc(x.id))});
  await b.commit();go('control')}
 
 // ---------- Ajustes ----------
-let IC={};
-function pickIc(k,i){IC[k]=i;document.querySelectorAll(`[data-ik="${k}"]`).forEach(b=>b.classList.toggle('on',b.dataset.i==i))}
-function openCfg(){const c=cfg(),g=c.g;IC={};NAV.forEach(n=>IC[n[0]]=c.icons[n[0]]||n[1]);const nm={bat:'Baterías',moto:'Motobaterías',acc:'Accesorios',goy:'Goodyear'};
- $('#mbody').innerHTML=`<h3>⚙️ Ajustes</h3>
+let IC={},ISEL='';
+function selIc(k){ISEL=k;const d=NAV.find(n=>n[0]==k);
+ $('#emo').innerHTML=`<label>Emoji para ${d[2]} (vacío = icono original)</label><div class="row"><input id="emi" maxlength="4" value="${IC[k]&&!ICONS[IC[k]]?IC[k]:''}" style="width:90px;font-size:20px" oninput="IC['${k}']=this.value.trim();prevEm()"><span id="emp"></span></div>`;prevEm();
+ document.querySelectorAll('[data-ik]').forEach(b=>b.classList.toggle('on',b.dataset.ik==k))}
+function prevEm(){const d=NAV.find(n=>n[0]==ISEL);$('#emp').innerHTML=navIc(IC[ISEL],d[1],28);document.querySelector(`[data-ik="${ISEL}"] i`).innerHTML=navIc(IC[ISEL],d[1],18)}
+function openCfg(){const c=cfg(),g=c.g;IC={...c.icons};ISEL='';const nm={bat:'Baterías',moto:'Motobaterías',acc:'Accesorios',goy:'Goodyear'};
+ $('#mbody').innerHTML=`<h3>Ajustes</h3>
  <label>Límite de inventario (L)</label><input id="c_l" type="number" value="${c.limit}">
  <label>Inicio de zona amarilla (L)</label><input id="c_w" type="number" value="${c.warn}">
  <label>% de la meta para ganar</label><input id="c_p" type="number" value="${c.pct}">
@@ -212,11 +247,11 @@ function openCfg(){const c=cfg(),g=c.g;IC={};NAV.forEach(n=>IC[n[0]]=c.icons[n[0
  ${Object.keys(nm).map(k=>`<label><b>${nm[k]}</b>: meta (unidades) y ganancia por unidad (L)</label>
  <div class="row"><input id="t_${k}" type="number" value="${g[k].t}"><input id="g_${k}" type="number" value="${g[k].c}"></div>`).join('')}
  <h3 style="margin-top:16px">Iconos del menú</h3>
- ${NAV.map(n=>`<label>${n[2]}</label><div class="ig">${Object.keys(ICONS).filter(k=>k!='gear').map(k=>`<button data-ik="${n[0]}" data-i="${k}" class="${(IC[n[0]])==k?'on':''}" onclick="pickIc('${n[0]}','${k}')">${ic(k,20)}</button>`).join('')}</div>`).join('')}
- <br><div class="row"><button class="b" onclick="saveCfg()">Guardar</button><button class="b x" onclick="$('#modal').style.display='none'">Cerrar</button><button class="b x" onclick="au.signOut()">Salir</button></div>`;
+ <div class="chips" style="flex-wrap:wrap">${NAV.map(n=>`<button class="chip" data-ik="${n[0]}" onclick="selIc('${n[0]}')"><i style="display:flex">${navIc(IC[n[0]],n[1],18)}</i>${n[2]}</button>`).join('')}</div><div id="emo"></div>
+ <br><div class="row"><button class="b" onclick="saveCfg()">Guardar</button><button class="b off" onclick="$('#modal').style.display='none'">Cerrar</button></div>`;
  $('#modal').style.display='flex'}
 function saveCfg(){const g={};['bat','moto','acc','goy'].forEach(k=>g[k]={t:+$('#t_'+k).value||0,c:+$('#g_'+k).value||0});
- col('config').doc('main').set({limit:+$('#c_l').value,warn:+$('#c_w').value,pct:+$('#c_p').value,prize:$('#c_z').value,g,icons:IC});
+ col('config').doc('main').set({limit:+$('#c_l').value,warn:+$('#c_w').value,pct:+$('#c_p').value,prize:$('#c_z').value,g,icons:Object.fromEntries(Object.entries(IC).filter(e=>e[1]))});
  $('#modal').style.display='none'}
 $('#gear').innerHTML=ic('gear');
 </script></body></html>
